@@ -320,10 +320,12 @@ function mountEditor(sessions, conversation) {
     attributes: true,
     attributeFilter: ['data-conversation-session', 'data-chat-node-key', 'data-chat-flow-kind'],
   })
-  const unsubscribe = sessions.list.subscribe(() => {
+  // `list` drives the periodic sweep; a DSH that drops that face still gets a
+  // working editor, only without the extra rescan on list changes.
+  const unsubscribe = typeof sessions.list?.subscribe === 'function' ? sessions.list.subscribe(() => {
     if (editor && !isMain(editor.sessionId)) endEdit()
     requestSweep()
-  })
+  }) : () => {}
   requestSweep()
 
   // Only states the page cannot work around block the action. A running round is

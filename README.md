@@ -1,8 +1,8 @@
-# 历史消息编辑 1.3.2
+# 历史消息编辑 1.4.0
 
 在原会话里编辑历史用户消息，并从修改处重新生成；也可以对某一轮直接重试。会话 ID、侧栏条目和工作目录继续沿用。回复还在生成时也能编辑：发送会先中断当前这一轮，再覆盖消息重新发送。
 
-适配 Windows DSH Next **2.0.24-next**，内置 Harness **0.2.2-rc.5**。
+适配 Windows DSH Next **2.0.26-next**（内置 Harness **0.2.3-alpha.4**），在 2.0.24-next（Harness 0.2.2-rc.5）上同样可用。插件不再声明 `engines.dsh` 版本限制：它只依赖 Session 替换、Agent 维护与取消、Connection 已认证路由这些稳定面，升级 DSH 后不需要等插件跟着改版本号。
 
 ![使用测试会话演示编辑区](assets/editor-preview.png)
 
@@ -20,11 +20,11 @@
 
 ## 安装与升级
 
-在 DSH 插件管理器选择添加插件，输入 `dsh-history-message-editor@1.3.2`。也可以用 [GitHub Release 安装包](https://github.com/DreamYuande/dsh-history-message-editor/releases/download/v1.3.2/dsh-history-message-editor-1.3.2.tgz) 的链接安装，或下载后添加本地 `.tgz`。如果管理器提示已安装，可在插件详情里卸载旧版后更新。安装完成后按桌面提示重载。
+在 DSH 插件管理器选择添加插件，输入 `dsh-history-message-editor@1.4.0`。也可以用 [GitHub Release 安装包](https://github.com/DreamYuande/dsh-history-message-editor/releases/download/v1.4.0/dsh-history-message-editor-1.4.0.tgz) 的链接安装，或下载后添加本地 `.tgz`。如果管理器提示已安装，可在插件详情里卸载旧版后更新。安装完成后按桌面提示重载。
 
 ```powershell
-dsh plugin --profile desktop add dsh-history-message-editor@1.3.2
-dsh plugin --profile web add dsh-history-message-editor@1.3.2
+dsh plugin --profile desktop add dsh-history-message-editor@1.4.0
+dsh plugin --profile web add dsh-history-message-editor@1.4.0
 dsh plugin --profile desktop remove dsh-history-message-editor
 ```
 
@@ -45,10 +45,10 @@ node --test
 pnpm pack
 ```
 
-参考 [DSH Next 版本说明](https://github.com/anywhere-labs/dsh-desktop/releases/tag/v2.0.24-next)、[Harness Session](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.2-rc.5/docs/subsystems/session.md) 和 [dsh-rewind 的原会话回退思路](https://github.com/SiriLee/dsh-rewind)。
+参考 [DSH Next 版本说明](https://github.com/anywhere-labs/dsh-desktop/releases/tag/v2.0.26-next)、[Harness Session](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.3-alpha.4/docs/subsystems/session.md) 和 [dsh-rewind 的原会话回退思路](https://github.com/SiriLee/dsh-rewind)。
 
 ## English
 
 Edit a previous user message and regenerate its reply in the same DSH session, or retry a round as it is. The editor reuses stored image and file references. Sending an edit replaces that message and later entries in the active model context and main chat view; the retry button sends the unchanged body through the same path, which is the quickest way to redo a round whose model request failed. While a reply is still streaming the button reads "interrupt and resend": the running round is stopped first, then the edited body is written and regenerated. The underlying event log keeps the original records. The workspace directory and existing tool side effects are retained.
 
-Tested with DSH Next 2.0.24-next on Windows (Harness 0.2.2-rc.5). Install `dsh-history-message-editor@1.3.2` in the DSH plugin manager or use the prebuilt tarball from [GitHub Releases](https://github.com/DreamYuande/dsh-history-message-editor/releases/tag/v1.3.2).
+Tested with DSH Next 2.0.26-next on Windows (Harness 0.2.3-alpha.4) and still working on 2.0.24-next (Harness 0.2.2-rc.5). The package declares no `engines.dsh` requirement: it only relies on stable surfaces (session replacement, agent maintenance/cancel, authenticated Connection routes), so a DSH upgrade no longer waits for a matching plugin release. Install `dsh-history-message-editor@1.4.0` in the DSH plugin manager or use the prebuilt tarball from [GitHub Releases](https://github.com/DreamYuande/dsh-history-message-editor/releases/tag/v1.4.0).
