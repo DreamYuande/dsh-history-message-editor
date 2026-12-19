@@ -1,5 +1,11 @@
 # 历史消息编辑 1.4.0
 
+[![npm version](https://img.shields.io/npm/v/dsh-history-message-editor?style=flat-square&color=cb3837)](https://www.npmjs.com/package/dsh-history-message-editor)
+[![npm monthly downloads](https://img.shields.io/npm/dm/dsh-history-message-editor?style=flat-square&color=cb3837)](https://www.npmjs.com/package/dsh-history-message-editor)
+[![GitHub release](https://img.shields.io/github/v/release/DreamYuande/dsh-history-message-editor?style=flat-square&color=2ea44f)](https://github.com/DreamYuande/dsh-history-message-editor/releases)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![DSH Next](https://img.shields.io/badge/DSH%20Next-2.0.26--next-4b8bbe?style=flat-square)](https://github.com/anywhere-labs/dsh-desktop/releases/tag/v2.0.26-next)
+
 在原会话里编辑历史用户消息，并从修改处重新生成；也可以对某一轮直接重试。会话 ID、侧栏条目和工作目录继续沿用。回复还在生成时也能编辑：发送会先中断当前这一轮，再覆盖消息重新发送。
 
 适配 Windows DSH Next **2.0.26-next**（内置 Harness **0.2.3-alpha.4**），在 2.0.24-next（Harness 0.2.2-rc.5）上同样可用。插件不再声明 `engines.dsh` 版本限制：它只依赖 Session 替换、Agent 维护与取消、Connection 已认证路由这些稳定面，升级 DSH 后不需要等插件跟着改版本号。
